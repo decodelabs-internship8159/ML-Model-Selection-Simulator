@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Model Selection & Evaluation Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>ML Model Selection & Evaluation Simulator</h1><p>Practical case studies • Model selection • Problem diagnosis • Performance metrics</p></header>
+<div class="wrap">
+ <div class="topstats">
+  <div class="stat"><strong id="caseCount">30</strong><span>Practical case studies</span></div>
+  <div class="stat"><strong>6</strong><span>ML algorithms</span></div>
+  <div class="stat"><strong>5</strong><span>Injected problem types</span></div>
+  <div class="stat"><strong class="score" id="score">0 / 60</strong><span>Your score</span></div>
+ </div>
+ <div class="tabs">
+  <button class="tab active" data-tab="cases">1. Case Study Bank</button>
+  <button class="tab" data-tab="selection">2. Model Selection</button>
+  <button class="tab" data-tab="diagnosis">3. Evaluation & Diagnosis</button>
+  <button class="tab" data-tab="guide">Algorithm Guide</button>
+ </div>
+
+ <section id="cases" class="tabcontent">
+  <div class="grid">
+   <div class="panel">
+    <h2>Scenario 1 — Practical Case Study</h2>
+    <div class="row">
+     <div class="field"><label>Choose a case study</label><select id="caseSelect"></select></div>
+     <button class="secondary" id="prev">Previous</button><button class="secondary" id="next">Next</button><button class="green" id="random">Random case</button>
+    </div>
+    <div style="margin-top:15px"><div class="case-title" id="caseTitle"></div><p id="story"></p><div id="tags"></div><div class="profile" id="profile"></div></div>
+    <div class="pipeline"><span class="step active">Data</span><span class="arrow">→</span><span class="step">Preprocessing</span><span class="arrow">→</span><span class="step">Model</span><span class="arrow">→</span><span class="step">Evaluation</span></div>
+    <p class="muted">The pipeline shows the normal machine-learning workflow. Select a case and continue to Stage 1.</p>
+   </div>
+   <div class="panel"><h2>Case list</h2><div class="case-list" id="caseList"></div><h3>Case bank coverage</h3><p class="muted">30 cases include classification and regression, small and large datasets, numeric/categorical/text features, linear/non-linear patterns, different levels of noise, and different interpretability and speed requirements.</p></div>
+  </div>
+ </section>
+
+ <section id="selection" class="tabcontent hidden">
+  <div class="panel">
+   <h2>Scenario 2 — Stage 1: Model Selection</h2>
+   <p class="muted">Choose the task type and the most suitable algorithm for the selected case. Your selection is checked against the case profile.</p>
+   <div class="row">
+    <div class="field"><label>Task type</label><select id="taskChoice"><option value="">Select task type</option><option>Classification</option><option>Regression</option></select></div>
+    <div class="field"><label>Choose algorithm</label><select id="algoChoice"><option value="">Select algorithm</option><option>Linear Regression</option><option>Naive Bayes</option><option>Decision Tree</option><option>Random Forest</option><option>KNN</option><option>SVM</option></select></div>
+   </div>
+   <div class="row" style="margin-top:12px"><button id="checkModel">Check my model</button><button class="secondary" id="expertModel">Show expert answer</button></div>
+   <div id="modelResult"></div>
+  </div>
+  <div class="panel"><h2>Algorithm quick cards</h2><div id="algoCards" class="profile"></div></div>
+ </section>
+
+ <section id="diagnosis" class="tabcontent hidden">
+  <div class="panel">
+   <h2>Scenario 3 — Stage 2: Evaluation & Diagnosis</h2>
+   <p class="muted">Click “Inject training result”. Read the training/testing results, calculate metrics, identify the hidden issue and choose a suitable fix.</p>
+   <button class="green" id="inject">Inject training result</button>
+   <div id="resultArea"></div>
+  </div>
+ </section>
+
+ <section id="guide" class="tabcontent hidden">
+  <div class="panel"><h2>Algorithm Guide — Strengths and Limitations</h2><div id="guideTable"></div></div>
+  <div class="panel"><h2>Important concepts</h2>
+   <table><tr><th>Problem</th><th>How to recognize it</th><th>Common fix</th></tr>
+   <tr><td>Underfitting (high bias)</td><td>Training and testing performance are both poor.</td><td>Use a more flexible model, add useful features, reduce excessive regularization.</td></tr>
+   <tr><td>Overfitting (high variance)</td><td>Training score is much better than testing score.</td><td>Regularization, pruning, more data, cross-validation, simpler model.</td></tr>
+   <tr><td>Class imbalance</td><td>Accuracy looks high but minority-class recall is low.</td><td>Class weights, resampling, suitable threshold, precision/recall/F1.</td></tr>
+   <tr><td>Unscaled features</td><td>Features have very different ranges; distance/margin model is affected.</td><td>Standardize or normalize using training data only.</td></tr>
+   <tr><td>Data leakage</td><td>Unusually perfect validation/test results; information from test/future enters training.</td><td>Split first; fit preprocessing on training set; remove leakage features.</td></tr></table>
+  </div>
+  <div class="panel"><h2>Hand calculation reference</h2>
+   <p><b>Confusion matrix:</b> TP = true positives, TN = true negatives, FP = false positives, FN = false negatives.</p>
+   <p>Accuracy = (TP + TN) / (TP + TN + FP + FN)</p><p>Precision = TP / (TP + FP)</p><p>Recall = TP / (TP + FN)</p><p>F1 = 2 × Precision × Recall / (Precision + Recall)</p>
+   <p><b>Regression:</b> MAE = mean absolute error; RMSE = square root of mean squared error; R² = 1 − (sum of squared errors / total sum of squares).</p>
+  </div>
+ </section>
+</div>
+<footer>Educational simulator for AI Assignment-2 • HTML, CSS and JavaScript • Review and understand the rules before your viva.</footer>
+<script src="script.js"></script>
+</body></html>
